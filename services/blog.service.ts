@@ -12,6 +12,8 @@ export const getAllBlogs=async () => {
 }
 export const getPublishedBlogs=async()=>{
     const blogs=await db.blog.findMany({where:{isPublished:true},include:{user:{select:{username:true}}}})
+    console.log(blogs,"B");
+    
     return blogs
 }
 export const createBlog=async(data:Blog)=>{

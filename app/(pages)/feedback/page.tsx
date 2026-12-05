@@ -8,9 +8,10 @@ import { Testimonials } from '@/lib/generated/prisma/client'
 import { FileEdit } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useState, useTransition } from 'react'
 import { createTestimonialAction } from '@/actions/testimonialActions'
 import { toast } from '@/components/ui/toast'
+import { Spinner } from '@/components/ui/spinner'
 
 const Feedback = () => {
     const ratings=[
@@ -39,21 +40,28 @@ const Feedback = () => {
     const router=useRouter()
 
     const [data,setData]=useState<Testimonials|{}>({})
+    const [isLoading,startTransition]=useTransition()
     
     const handleSubmit=async ()=>{
-        const testimonial=await createTestimonialAction(data as Testimonials)
-        toast.add({type:testimonial.isSuccess?"success":"error",title:testimonial.message})
-        router.push("/")
+        startTransition(async()=>{
+            const testimonial=await createTestimonialAction(data as Testimonials)            
+            toast.add({type:testimonial.isSuccess?"success":"error",title:testimonial.message})
+            if (testimonial.isSuccess){
+                router.push("/")
+            }
+        })
     }
     if (session.status==="unauthenticated"){
         router.push("./login")
+        return 
     }
     return (
-        <div className="flex items-center justify-center h-screen w-full">
-            <Card className='max-w-md w-full dark:bg-[#353535] bg-[#eeeeee]'>
+        <div 
+        className="flex items-center justify-center h-screen w-full">
+            <Card className='max-w-md w-full'>
                 <CardHeader>
-                    <CardTitle className='flex gap-2'><FileEdit/>Feedback</CardTitle>
-                    <CardDescription>mention your feedback</CardDescription>
+                    <CardTitle className='flex gap-2'><FileEdit />Feedback</CardTitle>
+                    <CardDescription>Mention your feedback</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <FieldGroup>
@@ -88,7 +96,12 @@ const Feedback = () => {
                 </CardContent>
                 <CardFooter>
                     <CardAction>
-                        <Button onClick={handleSubmit}>Submit</Button>
+                        <Button onClick={handleSubmit}>
+                            {isLoading?(<><Spinner/>Submitting</>):(
+                                "Submit"
+                            )}
+                            
+                        </Button>
                     </CardAction>
                 </CardFooter>
             </Card>

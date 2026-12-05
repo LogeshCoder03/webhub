@@ -4,9 +4,11 @@ import { logOut } from '@/actions/authActions';
 import { Spinner } from './ui/spinner';
 import { navItems } from '@/lib/constants';
 import MobileNavbar from "./MobileNavbar";
+import { auth } from "@/auth";
 
 
-const NavigartionBar = ({session}:{session?:any}) => {    
+const NavigartionBar = async() => {
+    const session=await auth()       
     return(
         <Navbar className='fixed top-0'>
             <NavBody>

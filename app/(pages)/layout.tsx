@@ -1,9 +1,5 @@
 import NavigationBar from "@/components/NavigationBar";
 import Footer from "@/components/Footer";
-import { Suspense } from "react";
-import Loader from "@/components/Loader";
-import { auth } from "@/auth";
-import { connection } from "next/server";
 
 export default async function PageLayout({
   children,
@@ -11,10 +7,10 @@ export default async function PageLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <Suspense fallback={<Loader />}>
+    <main>
       <NavigationBar />
       <main>{children}</main>
       <Footer />
-    </Suspense>
+    </main>
   );
 }

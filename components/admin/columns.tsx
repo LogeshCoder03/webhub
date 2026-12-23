@@ -44,10 +44,10 @@ const ActionColumn = ({
         }
       />
       <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Actions</DropdownMenuLabel>
+        {/* <DropdownMenuL>Actions</DropdownMenuL> */}
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleDelete}>Delete</DropdownMenuItem>
-        <DropdownMenuItem onClick={handleUpdate}>Update</DropdownMenuItem>
+        <DropdownMenuItem onClick={handleDelete}>Update</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );

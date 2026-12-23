@@ -49,7 +49,6 @@ export const registerUser=async(data:SignUpType)=>{
             message:error instanceof Error?error.message:"Server Error"
        }
     }
-    // redirect('/login')
 }
 
 export const logOut=async () => {
@@ -132,7 +131,7 @@ export const forgotPasswordAction=async(formData:FormData)=>{
 export async function verifyTokenAction(token:string) {
     try {
         await verifyToken(token)
-        redirect("/login")
+        redirect("/auth")
     } catch (error) {
         return {
             isSuccess:false,

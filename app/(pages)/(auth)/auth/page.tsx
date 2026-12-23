@@ -1,11 +1,9 @@
 "use client";
-import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldError,
   FieldLabel,
 } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -15,83 +13,32 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import Link from "next/link";
-import { FieldErrors, useForm, UseFormRegister } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerUser, userLogin } from "@/actions/authActions";
 import { userProfessions } from "@/lib/constants";
 import { UserProfession } from "@/lib/generated/prisma/enums";
 import { Spinner } from "@/components/ui/spinner";
 import { useState, useTransition } from "react";
-import { useSession } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { SignUpSchema, SignUpType } from "@/validations/auth";
 import { toast } from "@/components/ui/toast";
 import { AnimatePresence, motion } from "motion/react";
-import { IconBrandGoogle, IconBrandGoogleFilled } from "@tabler/icons-react";
+import { IconBrandGoogleFilled } from "@tabler/icons-react";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { AlertCircleIcon } from "lucide-react";
+import AuthInput from "@/components/auth/AuthInput";
 
 const transition = {
   duration: 0.35,
   ease: [0.22, 1, 0.36, 1],
 };
 
-interface AuthProps {
-  label: string;
-  type?: string;
-  placeholder: string;
-  name: string;
-  register?: UseFormRegister<any>;
-  error?: string;
-}
-
-function AuthInput({
-  label,
-  type = "text",
-  placeholder,
-  name,
-  register,
-  error,
-}: AuthProps) {
-  const [showPassword, setShowPassword] = useState(false);
-
-  const isPassword = type === "password";
-
-  return (
-    <Field className="space-y-2">
-      <FieldLabel htmlFor={name}>{label}</FieldLabel>
-
-      <div className="relative">
-        <Input
-          type={isPassword && showPassword ? "text" : type}
-          placeholder={placeholder}
-          {...register?.(name)}
-          required
-          name={name}
-        />
-
-        {isPassword && (
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-4 top-1/2
-              -translate-y-1/2 text-xs
-              text-zinc-500 hover:text-white"
-          >
-            {showPassword ? "Hide" : "Show"}
-          </button>
-        )}
-      </div>
-      <FieldError>{error}</FieldError>
-    </Field>
-  );
-}
-
 const SignUp = () => {
   const [error, setError] = useState<string | undefined>();
   const [isPending, startTransition] = useTransition();
-  const [mode, setMode] = useState("login");
+  const searchParams=useSearchParams()  
+  const [mode, setMode] = useState(searchParams.get("mode")==="signup"?"signup":"login");
   const isSignup = mode === "signup";
 
   const {
@@ -104,12 +51,6 @@ const SignUp = () => {
     defaultValues: {},
     resolver: zodResolver(SignUpSchema),
   });
-  const session = useSession();
-  const router = useRouter();
-  if (session.status === "authenticated") {
-    router.replace("/");
-    return
-  }
   const handleSingup = async (payload: SignUpType) => {
     startTransition(async () => {
       const response = await registerUser(payload);
@@ -119,9 +60,7 @@ const SignUp = () => {
       });
     });
   };
-  const handleLogin = async (data: FormData) => {
-    console.log(data.get("email"));
-    
+  const handleLogin = async (data: FormData) => {    
     startTransition(async () => {
       const response = await userLogin(data);
       setError(response?.message);

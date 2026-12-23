@@ -23,14 +23,19 @@ const BlogSidebar = async ({
         url: "/bolgs/articles",
         icon: Home,
       },
+      {
+        title: "Article",
+        url: "/bolg/articles",
+        icon: Home,
+      },
     ],
   };
   return (
-    <aside className="w-1/4 fixed left-0 h-94 z-50">
+    <aside className="w-1/4 fixed left-0 h-94 z-50 px-2">
       <ScrollArea>
         {Object.entries(links).map(([key, values], idx) => (
           <div className="px-1" key={idx}>
-            <h2 className="text-[13px] px-2">
+            <h2 className="text-[13px] font-medium px-2 text-muted-foreground">
               {key}
             </h2>
             <div className="py-2 flex flex-col text-sm">
@@ -38,9 +43,12 @@ const BlogSidebar = async ({
                 <Link
                   href={value.url}
                   key={idx}
-                  className={`font-medium hover:bg-muted w-fit rounded p-2 ${path === value.title.toLowerCase() && "bg-muted"}`}
+                  className="font-normal text-sm hover:bgj-muted w-fit rounded p-2 relative"
                 >
-                  {value.title}
+                  {path === value.title.toLowerCase() && (
+                    <span className="h-full w-full inset-0 opacity-100 -z-10 rounded bg-muted absolute" />
+                  )}
+                  <span>{value.title}</span>
                 </Link>
               ))}
             </div>
@@ -60,12 +68,12 @@ const BlogLayout = async ({
 }) => {
   return (
     <div className="grid grid-rows-[64px_1fr] h-screen">
-<div className=""></div>
+      <div className=""></div>
 
       <div className="flex h-full">
-              <Suspense>
-        <BlogSidebar params={params} />
-      </Suspense>
+        <Suspense>
+          <BlogSidebar params={params} />
+        </Suspense>
         <div className="flex-1 ml-30 md:ml-80 lg:ml-80">{children}</div>
       </div>
     </div>

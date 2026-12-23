@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "../ui/card";
+import { motion } from "motion/react";
 
 export type ServiceType = {
   name: string;
@@ -23,10 +24,21 @@ const ServiceCard = ({
   projectType: string;
 }) => {
   const router = useRouter();
+  const MyCard = motion.create(Card);
 
   return (
-    <Card
-      className="max-w-md w-full"
+    <MyCard
+      className="max-w-md w-full cursor-pointer"
+      whileTap={{
+        scale: 0.95,
+      }}
+      whileHover={{
+        scale: 1.05,
+      }}
+      transition={{
+        duration: 0.4,
+        type: "spring",
+      }}
       onClick={() =>
         router.push(
           `/create-project?type=${projectType}&service=${service.query}`,
@@ -44,7 +56,7 @@ const ServiceCard = ({
           {service.description}
         </CardDescription>
       </CardContent>
-    </Card>
+    </MyCard>
   );
 };
 

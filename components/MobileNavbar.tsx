@@ -12,6 +12,7 @@ import { navItems } from "@/lib/constants";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Spinner } from "./ui/spinner";
+import Link from "next/link";
 // import { logOut } from "@/actions/authActions";
 
 const MobileNavbar = () => {
@@ -42,14 +43,14 @@ const MobileNavbar = () => {
         onClose={() => setIsMobileMenuOpen(false)}
       >
         {navItems.map((item, idx) => (
-          <a
+          <Link
             key={`mobile-link-${idx}`}
             href={item.link}
             onClick={() => setIsMobileMenuOpen(false)}
             className="relative text-neutral-600 dark:text-neutral-300"
           >
             <span className="block">{item.name}</span>
-          </a>
+          </Link>
         ))}
         <div className="flex w-full flex-col gap-4">
           {session.status === "unauthenticated" ? (
@@ -57,7 +58,7 @@ const MobileNavbar = () => {
               <NavbarButton
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-                  router.push("/login");
+                  router.push("/auth");
                 }}
                 variant="primary"
                 className="w-full"
@@ -67,7 +68,7 @@ const MobileNavbar = () => {
               <NavbarButton
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-                  router.push("/signup");
+                  router.push("/auth?mode=signup");
                 }}
                 variant="primary"
                 className="w-full"

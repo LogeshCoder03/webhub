@@ -1,4 +1,3 @@
-import { auth } from '@/auth'
 import ServiceCard from '@/components/service/ServiceCard'
 import { ServiceType } from '@/types/comman'
 import { BookOpen, GraduationCap, Layers, Layout, Network, Puzzle, Rocket, ServerCog, Smartphone, TestTube, Users, Wrench } from 'lucide-react'
@@ -12,10 +11,6 @@ export const metadata:Metadata={
 
 const SelectService = async({searchParams}:{searchParams:Promise<{type:"web"|"others"}>}) => {
     const {type:projectType}=await searchParams
-    const session=await auth()
-    if (!session?.user) {
-        redirect('/login')
-    }
     const webServices:ServiceType[]=[
         {
             name:"Frontend Development",
@@ -91,7 +86,7 @@ const SelectService = async({searchParams}:{searchParams:Promise<{type:"web"|"ot
     }
     return (
     <div className='min-h-screen w-full flex items-center justify-center mt-6 lg:mt-0 md:mt-0'>
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-3 m-10">
+        <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 m-10">
             {projectType==="web"
             ?webServices.map((service,idx)=><ServiceCard key={idx} service={service} projectType={projectType}/>)
             :otherServices.map((service,idx)=><ServiceCard key={idx} service={service} projectType={projectType}/>)}

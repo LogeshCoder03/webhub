@@ -199,7 +199,7 @@ const AdminClient = <T,>({
 
   return (
     <div>
-      <div className="flex justify-end px-10 py-2">
+      <div className="flex justify-end items-center">
         <Button onClick={() => setOperation("create")}>Create</Button>
       </div>
       <DataTable
@@ -212,14 +212,14 @@ const AdminClient = <T,>({
         filter={filterName!}
       />
       <Dialog open={operation === "update"} onOpenChange={handleClose}>
-        <DialogContent>
+        <DialogContent className="h-96 scrollbar-thumb-accent overflow-y-scroll">
           <DialogHeader>
             <DialogTitle>Update</DialogTitle>
             <DialogDescription>
               Make sure your changes and click save to update the item
             </DialogDescription>
           </DialogHeader>
-          <div className="h-[40vh]">
+          <div className="">
             <FieldGroup>
               {fields.map((field, idx) => {
                 return (
@@ -256,14 +256,14 @@ const AdminClient = <T,>({
         </DialogContent>
       </Dialog>
       <Dialog open={operation === "create"} onOpenChange={handleClose}>
-        <DialogContent>
+        <DialogContent className="h-96 overflow-y-scroll scrollbar-thumb-accent">
           <DialogHeader>
             <DialogTitle>Create</DialogTitle>
             <DialogDescription>
               Enter the information below to add a new item
             </DialogDescription>
           </DialogHeader>
-          <div className="h-[40vh]">
+          <div>
             <FieldGroup>
               {fields.map((field, idx) => {
                 return (
@@ -305,7 +305,7 @@ const AdminClient = <T,>({
                 <AlertDialogTitle></AlertDialogTitle>
                 <AlertDialogDescription></AlertDialogDescription>
                 <AlertDialogFooter>
-                    <Button onClick={handleDelete}>{isPending?<><Spinner/>Deleting</>:<><Trash2Icon/>Delete</>}</Button>
+                    <Button variant="destructive" onClick={handleDelete}>{isPending?<><Spinner/>Deleting</>:<><Trash2Icon/>Delete</>}</Button>
                 </AlertDialogFooter>
             </AlertDialogHeader>
         </AlertDialogContent>

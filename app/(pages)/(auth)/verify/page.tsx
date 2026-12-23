@@ -5,7 +5,7 @@ import { redirect } from "next/navigation"
 const VerifyUser = async({searchParams}:{searchParams:Promise<{token:string}>}) => {
     const {token}=await searchParams
     if (!token) {
-        redirect('/login')
+        redirect('/')
     }
     await verifyTokenAction(token)
     return (

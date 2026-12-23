@@ -9,16 +9,6 @@ import { redirect } from 'next/navigation'
 import { connection } from 'next/server'
 
 const AdminTestimonialPage = async() => {
-    await connection()
-    const session=await auth()
-    if (session?.user) {
-        // @ts-ignore
-        if (!session?.user.isSuperUser) {
-            redirect('/')
-        }
-    }else{
-        redirect('/login')
-    }
     const data=await getAllTestimonials()
     return (
         <AdminClient<Testimonials>

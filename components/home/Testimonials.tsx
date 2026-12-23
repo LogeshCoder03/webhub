@@ -35,13 +35,13 @@ export default async function Testimonials() {
           {data.data.map((item, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-white dark:bg-neutral-900 border
-                border-neutral-200 dark:border-neutral-800 shadow-sm hover:shadow-lg
+              className="p-8 rounded-3xl  bg-card border
+                 shadow-sm hover:shadow-lg
                 hover:-translate-y-2 transition-all"
             >
               <div className="flex gap-1 mb-4">
                 {Array.from({ length: Number(item.ratings) }).map(
-                  (rating, idx) => (
+                  (_, idx) => (
                     <Star
                       key={idx}
                       className="w-5 h-5 fill-yellow-500 text-yellow-500"

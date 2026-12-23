@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Dashboard",
@@ -37,11 +36,7 @@ export const metadata: Metadata = {
 };
 
 const Dashboard = async () => {
-  const session = await auth();
   const notifications = await getUserNotificaions();
-  if (!session?.user) {
-    redirect("/login");
-  }
   const {
     upcoming,
     otherProjectsCount,
@@ -51,7 +46,7 @@ const Dashboard = async () => {
     completed,
     ongoing,
   } = await getUserProjects();
-
+  const session = await auth();
   return (
     <div className="flex-1 flex flex-col mt-10">
       {/* Dashboard Content */}
@@ -133,7 +128,9 @@ const Dashboard = async () => {
                       </EmptyDescription>
                     </EmptyHeader>
                     <EmptyContent>
-                      <Button>Create Project</Button>
+                      <Button>
+                        <Link href="/project-type">Create Project</Link>
+                      </Button>
                     </EmptyContent>
                   </Empty>
                 )}
@@ -178,8 +175,7 @@ const Dashboard = async () => {
                   </div>
                 </div>
                 {notifications.length !== 0 ? (
-                  <ScrollArea className="h-100px">
-                    <div className="p-3 space-y-2">
+                    <div className="p-3 space-y-2 max-h-100 overflow-y-scroll scrollbar-thumb-accent">
                       {notifications.map((notification) => (
                         <NotificationsWidget
                           key={notification.id}
@@ -187,7 +183,6 @@ const Dashboard = async () => {
                         />
                       ))}
                     </div>
-                  </ScrollArea>
                 ) : (
                   <Empty className="from-muted/50 to-background h-full">
                     <EmptyHeader>

@@ -3,8 +3,7 @@ import { Message } from '@/lib/generated/prisma/client'
 import { ImageIcon, Send } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { useParams, useSearchParams } from 'next/navigation'
-import Pusher from 'pusher-js'
-import { useEffect, useState } from 'react'
+import {useState } from 'react'
 import { Button } from '@/components/ui/button'
 
 const ChatClient = () => {
@@ -16,38 +15,8 @@ const ChatClient = () => {
     const [messages,setMessages]=useState<Message[]>([])
     const sendMessage = async() => {
         if (!input.trim()) return;
-        await fetch(`/api/message?type=${type}`,{
-            method:"POST",
-            body:JSON.stringify({
-                text:input,
-                senderId:Number(session.data?.user?.id),
-                key:key
-            })
-        })
-        
         setInput("");
     };
-
-    const fetchMessages=async () => {
-        const response=await fetch(`/api/message/?type=${type}&key=${key}`)
-        const data=await response.json()
-        setMessages(data.messages)
-    }
-    useEffect(()=>{
-        fetchMessages()
-    },[key,type])
-
-    useEffect(()=>{
-        const pusher=new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!,{cluster:"ap2"})
-        const channel=pusher.subscribe(`chat-${key}`)
-        channel.bind('new-message',(data:Message)=>setMessages(
-            (prev)=>[...prev,data]
-        ))
-        return()=>{
-            channel.unbind_all()
-            channel.unsubscribe()
-        }
-    },[key])
 
     return (
         <div className="flex flex-col h-full w-full bg-white dark:bg-neutral-950">
@@ -61,11 +30,11 @@ const ChatClient = () => {
                 {messages.map((msg) => (
                 <div
                     key={msg.id}
-                    className={`flex ${msg.sender.username === session.data?.user?.name ? "justify-end" : "justify-start"}`}
+                    className={`flex ${msg?.sender.username === session.data?.user?.name ? "justify-end" : "justify-start"}`}
                 >
                     <div
                     className={`max-w-xs px-4 py-3 rounded-2xl text-sm 
-                        ${msg.sender.username === session.data?.user?.name
+                        ${msg?.sender.username === session.data?.user?.name
                         ? "bg-indigo-600 text-white rounded-br-none"
                         : "bg-neutral-200 dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-bl-none"
                         }`}
@@ -92,9 +61,11 @@ const ChatClient = () => {
 
                 <Button
                 onClick={sendMessage}
-                className="p-3 bg-indigo-600 hover:bg-indigo-700 rounded-2xl text-white transition"
+                className="text-white transition rounded-full mt-2"
+                variant="default"
+                size="icon-lg"
                 >
-                <Send className="w-5 h-5" />
+                <Send className='mt-0.5' />
                 </Button>
             </div>
         </div>

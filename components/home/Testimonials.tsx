@@ -5,18 +5,13 @@ import { connection } from "next/server";
 
 export const TestimonialSkeleton = () => {
   return (
-    <>
-      {Array.from({ length: 3 }).map((_, idx) => (
-        <Skeleton
-          className="w-96 p-8 rounded-3xl flex flex-col gap-y-2 bg-white dark:bg-neutral-900 border"
-          key={idx}
-        >
-          <Skeleton className="h-4 w-30 bg-gray-200" />
-          <Skeleton className="h-8 w-full bg-gray-200" />
-          <Skeleton className="h-4 w-20 bg-gray-200" />
-        </Skeleton>
-      ))}
-    </>
+    <div
+      className="w-96 p-8 rounded-3xl flex flex-col gap-y-2 border shadow-xl"
+    >
+      <Skeleton className="h-4 w-30" />
+      <Skeleton className="h-8 w-full" />
+      <Skeleton className="h-4 w-20" />
+    </div>
   );
 };
 
@@ -40,14 +35,12 @@ export default async function Testimonials() {
                 hover:-translate-y-2 transition-all"
             >
               <div className="flex gap-1 mb-4">
-                {Array.from({ length: Number(item.ratings) }).map(
-                  (_, idx) => (
-                    <Star
-                      key={idx}
-                      className="w-5 h-5 fill-yellow-500 text-yellow-500"
-                    />
-                  ),
-                )}
+                {Array.from({ length: Number(item.ratings) }).map((_, idx) => (
+                  <Star
+                    key={idx}
+                    className="w-5 h-5 fill-yellow-500 text-yellow-500"
+                  />
+                ))}
               </div>
 
               <p className="text-neutral-700 dark:text-neutral-300 text-sm leading-relaxed">

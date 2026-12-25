@@ -14,7 +14,11 @@ const Home = async () => {
       <ServiceSection />
       <ChooseUsSection />
       <TechWeProvided />
-        <Suspense fallback={<TestimonialSkeleton/>}>
+        <Suspense fallback={
+            <div className="flex gap-4">
+                {Array.from({length:3}).map((_,i)=><TestimonialSkeleton key={i}/>)}
+            </div>
+        }>
             <Testimonials/>
         </Suspense>
     </div>

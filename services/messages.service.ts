@@ -1,7 +1,7 @@
 'use server'
 import {db} from "@/lib/db"
 import { Message } from "@/lib/generated/prisma/client"
-import { revalidatePath } from "next/cache"
+import { revalidatePath, updateTag } from "next/cache"
 import { cacheLife, cacheTag } from "next/cache"
 
 
@@ -15,7 +15,7 @@ export const getAllMessages=async () => {
 
 export const createMessage=async(data:Message)=>{
     const message=await db.message.create({data})
-    revalidatePath('/admin/projects/messages')
+    updateTag('messages')
     return message
 } 
 

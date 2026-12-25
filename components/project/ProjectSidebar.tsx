@@ -1,5 +1,5 @@
-'use client'
-import { Home, Inbox } from "lucide-react"
+"use client";
+import { Home, Inbox } from "lucide-react";
 
 import {
   Sidebar,
@@ -10,26 +10,26 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from "@/components/ui/sidebar"
-import { useParams, useSearchParams } from "next/navigation"
-import Link from "next/link"
+} from "@/components/ui/sidebar";
+import { useParams, useSearchParams } from "next/navigation";
+import Link from "next/link";
 
 export default function ProjectSidebar() {
-  const {key:secreatKey}=useParams()
-  const searchParams=useSearchParams()
-  const projectType=searchParams.get("type") as "web"|"others"
+  const { key: secreatKey } = useParams();
+  const searchParams = useSearchParams();
+  const projectType = searchParams.get("type") as "web" | "others";
   const items = [
-  {
-    title: "Home",
-    url: `/project/${secreatKey}?type=${projectType}`,
-    icon: Home,
-  },
-  {
-    title: "Discussion",
-    url: `/project/${secreatKey}/discussion?type=${projectType}`,
-    icon: Inbox,
-  },
-]
+    {
+      title: "Home",
+      url: `/project/${secreatKey}?type=${projectType}`,
+      icon: Home,
+    },
+    {
+      title: "Discussion",
+      url: `/project/${secreatKey}/discussion?type=${projectType}`,
+      icon: Inbox,
+    },
+  ];
   return (
     <Sidebar collapsible="icon">
       <SidebarContent>
@@ -39,10 +39,14 @@ export default function ProjectSidebar() {
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton render={                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>}/>
+                  <SidebarMenuButton
+                    render={
+                      <Link href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </Link>
+                    }
+                  />
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
@@ -50,5 +54,5 @@ export default function ProjectSidebar() {
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
-  )
+  );
 }

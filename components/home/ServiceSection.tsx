@@ -75,12 +75,10 @@ const ServiceSection = () => {
         </h2>
         <TextGenerateEffect words={words} />
       </div>
-      <div
-        className="grid grid-cols-1 md:grid-cols-3 space-y-2 gap-8"
-      >
+      <div className="grid grid-cols-1 md:grid-cols-3 space-y-2 gap-8">
         {services.map((service, idx) => (
           <Card
-          key={idx}
+            key={idx}
             className={`max-w-md py-8 ${service.featured && "ring-primary scale-105 ring-2 ring-offset-2 ring-offset-card"} hover:scale-105 duration-300`}
           >
             <CardHeader>

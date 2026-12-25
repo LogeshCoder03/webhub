@@ -1,5 +1,4 @@
 'use server'
-
 import { auth } from "@/auth";
 import { db } from "@/lib/db";
 import { Testimonials } from "@/lib/generated/prisma/client";
@@ -15,6 +14,8 @@ export const getAllTestimonials=async () => {
     return testimonials
 }
 export const getApprovedTestimonials=async () => {
+    "use cache"
+    cacheTag("published-testimonials")
     try {
         const testimonials=await db.testimonials.findMany({
             where:{isApproved:true},
@@ -46,6 +47,7 @@ export async function createTestimonial(data:Testimonials) {
     await db.testimonials.create({
         data
     })
+    revalidatePath("/admin/testimonials")
 }
 export const deleteTestimonial=async(id:number)=>{
     const testimonial=await db.testimonials.delete({where:{id}})

@@ -6,12 +6,36 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cacheLife, cacheTag } from "next/cache"
 
-export const getAllTestimonials=async () => {
+const  pageSize=10
+
+export const getAllTestimonials=async (page:number=1) => {
     'use cache'
     cacheTag("testimonials")
     cacheLife("hours")
-    const testimonials=await db.testimonials.findMany()
-    return testimonials
+    const skip=(page-1)*pageSize
+    const [testimonials,totalRecords]=await Promise.all([
+        db.testimonials.findMany({
+            skip,
+            take:pageSize,
+            orderBy:{
+                createdAt:"desc"
+            }
+        }),
+        db.testimonials.count()
+    ])
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    return {
+        data:testimonials,
+        pagination:{
+            currentPage:page,
+            pageSize:pageSize,
+            totalRecords:totalRecords,
+            totalPages:totalPages,
+            hasNextPage:page<totalPages,
+            hasPreviousPage:page>1,
+
+        }
+    }
 }
 export const getApprovedTestimonials=async () => {
     "use cache"

@@ -4,12 +4,36 @@ import { Notification } from "@/lib/generated/prisma/client"
 import { revalidatePath } from "next/cache"
 import { cacheLife, cacheTag } from "next/cache"
 
-export const getAllNotifications=async () => {
+const  pageSize=10
+
+export const getAllNotifications=async (page:number=1) => {
     'use cache'
     cacheTag("notifications")
     cacheLife("hours")
-    const messages=await db.notification.findMany()
-    return messages
+    const skip=(page-1)*pageSize
+    const [notifications,totalRecords]=await Promise.all([
+        db.notification.findMany({
+            skip,
+            take:pageSize,
+            orderBy:{
+                createdAt:"desc"
+            }
+        }),
+        db.notification.count()
+    ])
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    return {
+        data:notifications,
+        pagination:{
+            currentPage:page,
+            pageSize:pageSize,
+            totalRecords:totalRecords,
+            totalPages:totalPages,
+            hasNextPage:page<totalPages,
+            hasPreviousPage:page>1,
+
+        }
+    }
 }
 export const getUserNotificaions=async()=>{
     const session=await auth()

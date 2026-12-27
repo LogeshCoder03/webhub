@@ -58,9 +58,10 @@ const links = {
     ]
 }
 
-export default function AdminSedebar() {
+export default function AdminSidebar() {
+
   return (
-    <Sidebar collapsible="icon">
+        <Sidebar collapsible="icon">
         <SidebarHeader className="flex justify-center pb-0">
             <h2 className="font-bold px-4 pt-1"><IconDashboard/></h2>
         </SidebarHeader>
@@ -79,9 +80,11 @@ export default function AdminSedebar() {
                             <SidebarGroupContent>
                                 <SidebarMenu>
                                 {items.map((item) => (
-                                    <SidebarMenuItem key={item.title} className="hover:bg-[#252525] " >
-                                    <SidebarMenuButton render={
-                                                                                <Link href={item.url}>
+                                    <SidebarMenuItem key={item.title} className="hover:bg-sidebar-accent rounded " >
+                                    <SidebarMenuButton render={<Link
+                                        href={item.url}
+
+                                    >
                                         <item.icon />
                                         <span>{item.title}</span>
                                         </Link>

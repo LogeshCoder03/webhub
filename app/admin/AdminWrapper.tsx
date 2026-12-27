@@ -12,7 +12,7 @@ const AdminWrapper = async ({ children }: { children: React.ReactNode }) => {
       redirect("/");
     }
   } else {
-    redirect("/signup");
+    redirect("/auth");
   }
   return <div>{children}</div>;
 };

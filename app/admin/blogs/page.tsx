@@ -5,17 +5,21 @@ import { Blog } from '@/lib/generated/prisma/client'
 import { blogFields } from '@/lib/inputFields'
 import { getAllBlogs } from '@/services/blog.service'
 
-const AdminBlogPage = async() => {
-    const data=await getAllBlogs()
+const AdminBlogPage = async({searchParams}:{searchParams:Promise<{page:number}>}) => {
+    const {page}=await searchParams
+
+    const data=await getAllBlogs(page)
     return (
         <AdminClient<Blog>
         columns={blogColumns}
-        data={data}
+        data={data.data}
         fields={blogFields}
         filterName='id'
         onDelete={deleteBlogAction}
         onUpdate={updateBlogAction}
         onCreate={createBlogAction}
+        totalPages={data.pagination.totalPages}
+
         />
     )
 }

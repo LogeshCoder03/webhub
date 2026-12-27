@@ -44,10 +44,10 @@ const ActionColumn = ({
         }
       />
       <DropdownMenuContent align="end">
-        {/* <DropdownMenuL>Actions</DropdownMenuL> */}
+         <p>Actions</p>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleDelete}>Delete</DropdownMenuItem>
-        <DropdownMenuItem onClick={handleDelete}>Update</DropdownMenuItem>
+        <DropdownMenuItem onClick={handleUpdate}>Update</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -83,28 +83,6 @@ export const userColumns = ({
   onUpdateData,
 }: ColumnProps<User>) => {
   const columns = userColumnHelper.columns([
-    userColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     userColumnHelper.accessor("id", { header: "ID" }),
     userColumnHelper.accessor("username", {
       header: "Username",
@@ -212,28 +190,6 @@ export const webProjectColumns = ({
   onUpdateData,
 }: ColumnProps<WebProjects>) => {
   const columns = webProjectColumnHelper.columns([
-    webProjectColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     webProjectColumnHelper.accessor("id", { header: "ID" }),
     webProjectColumnHelper.accessor("name", {
       header: "Name",
@@ -256,6 +212,7 @@ export const webProjectColumns = ({
         );
       },
     }),
+    webProjectColumnHelper.accessor("secreatKey",{id:"secreatKey"}),
     webProjectColumnHelper.accessor("projectType", {
       header: ({ column }) => {
         return (
@@ -332,28 +289,6 @@ export const otherProjectColumns = ({
   onUpdateData,
 }: ColumnProps<OtherProjects>) => {
   const columns = otherProjectColumnHelper.columns([
-    otherProjectColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     otherProjectColumnHelper.accessor("id", { header: "ID" }),
     otherProjectColumnHelper.accessor("projectName", {
       header: "Name",
@@ -361,6 +296,7 @@ export const otherProjectColumns = ({
         <div className="capitalize">{row.getValue("projectName")}</div>
       ),
     }),
+    otherProjectColumnHelper.accessor("secreatKey",{id:"secreatKey"}),
     otherProjectColumnHelper.accessor("isVerified", {
       header: "isVerified",
       cell({ row }) {
@@ -450,28 +386,6 @@ export const testimonialsColumns = ({
   onUpdateData,
 }: ColumnProps<Testimonials>) => {
   const columns = testimonialColumnHelper.columns([
-    testimonialColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     testimonialColumnHelper.accessor("id", { header: "ID" }),
     testimonialColumnHelper.accessor("message", {
       header: "Message",
@@ -535,28 +449,6 @@ export const notificationsColumns = ({
   onUpdateData,
 }: ColumnProps<Notification>) => {
   const columns = notificationColumnHelper.columns([
-    notificationColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     notificationColumnHelper.accessor("id", { header: "ID" }),
     notificationColumnHelper.accessor("title", {
       header: "Name",
@@ -601,6 +493,29 @@ export const notificationsColumns = ({
     }),
     notificationColumnHelper.accessor("message", { header: "Message" }),
     notificationColumnHelper.accessor("userId", { header: "User" }),
+    notificationColumnHelper.display({
+      id: "actions",
+      header: "Action",
+      enableHiding: true,
+      cell({ row }) {
+        const data = row.original;
+
+        return (
+            <ActionColumn
+                handleUpdate={() => {
+                  onSetOperation("update");
+                  onSetId(data.id);
+                  onUpdateData(data);
+                }}
+                handleDelete={() => {
+                  onSetOperation("delete");
+                  onSetId(data.id);
+                }}
+            />
+        );
+      },
+    }),
+
   ]);
   return columns;
 };
@@ -611,28 +526,6 @@ export const blogColumns = ({
   onUpdateData,
 }: ColumnProps<Blog>) => {
   const columns = blogColumnHelper.columns([
-    blogColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     blogColumnHelper.accessor("id", { header: "ID" }),
     blogColumnHelper.accessor("title", {
       header: "Title",
@@ -709,28 +602,6 @@ export const messagesColumns = ({
   onUpdateData,
 }: ColumnProps<Message>) => {
   const columns = messageColumnHelper.columns([
-    messageColumnHelper.display({
-      id: "select",
-      header: ({ table }) => (
-        <Checkbox
-          checked={
-            table.getIsAllPageRowsSelected() ||
-            ((table.getIsSomePageRowsSelected() && "indeterminate") as boolean)
-          }
-          onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-          aria-label="Select all"
-        />
-      ),
-      cell: ({ row }) => (
-        <Checkbox
-          checked={row.getIsSelected()}
-          onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Select row"
-        />
-      ),
-      enableSorting: false,
-      enableHiding: false,
-    }),
     messageColumnHelper.accessor("id", { header: "ID" }),
     messageColumnHelper.accessor("text", {
       header: "Text",

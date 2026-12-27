@@ -7,12 +7,36 @@ import { cacheLife, cacheTag, revalidatePath, revalidateTag } from "next/cache"
 import crypto from 'crypto'
 import { SignUpType } from "@/validations/auth"
 
-export const getAllUsers=async ()=>{
+const  pageSize=10
+
+export const getAllUsers=async (page:number=1)=>{
     'use cache'
     cacheTag("users")
     cacheLife("hours")
-    const users=await db.user.findMany()
-    return users
+    const skip=(page-1)*pageSize
+    const [users,totalRecords]=await Promise.all([
+        db.user.findMany({
+            skip,
+            take:pageSize,
+            orderBy:{
+                joinedAt:"desc"
+            }
+        }),
+        db.user.count()
+    ])
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    return {
+        data:users,
+            pagination:{
+            currentPage:page,
+                pageSize:pageSize,
+                totalRecords:totalRecords,
+                totalPages:totalPages,
+                hasNextPage:page<totalPages,
+                hasPreviousPage:page>1,
+
+            }
+    }
 }
 
 export const userRegister=async(userData:SignUpType)=>{

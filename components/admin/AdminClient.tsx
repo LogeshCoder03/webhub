@@ -1,10 +1,6 @@
 "use client";
 
-import {
-  useState,
-  useTransition,
-} from "react";
-import { ColumnDef } from "@tanstack/react-table";
+import { useState, useTransition } from "react";
 import { Button } from "../ui/button";
 import { ColumnProps, InputFieldType } from "@/types/comman";
 import { toast } from "../ui/toast";
@@ -16,113 +12,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog";
-import { Field, FieldGroup, FieldLabel } from "../ui/field";
-import { Input } from "../ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
-import { Textarea } from "../ui/textarea";
-import { Checkbox } from "../ui/checkbox";
+import { FieldGroup } from "../ui/field";
 import { IconUpload } from "@tabler/icons-react";
 import { Spinner } from "../ui/spinner";
-import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "../ui/alert-dialog";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "../ui/alert-dialog";
 import { Trash2Icon } from "lucide-react";
 import DataTable from "./data-table";
+import ModalField from "@/components/admin/ModalField";
+import {usePathname, useRouter, useSearchParams} from "next/navigation";
 
-const ModalField = ({
-  field,
-  data,
-  onChange,
-}: {
-  field: InputFieldType;
-  data: any;
-  onChange: (key: any, value: any) => void;
-}) => {
-  return (
-    <>
-      {field.type === "input" ? (
-        <Field>
-          <FieldLabel htmlFor={field.name}>{field.title}</FieldLabel>
-          <Input
-            name={field.name}
-            type={field.inputType}
-            value={data && data[field.name] ? data[field.name] : ""}
-            onChange={(e) => {
-              const value =
-                field.inputType === "number"
-                  ? Number(e.target.value)
-                  : e.target.value;
-              onChange(field.name, value);
-            }}
-          />
-        </Field>
-      ) : field.type === "fullInput" ? (
-        <Field className="space-y-2 col-span-12">
-          <FieldLabel htmlFor={field.name}>{field.title}</FieldLabel>
-          <Input
-            name={field.name}
-            type={field.inputType}
-            value={data ? data[field.name] : ""}
-            onChange={(e) => {
-              const value =
-                field.inputType === "number"
-                  ? Number(e.target.value)
-                  : e.target.value;
-              onChange(field.name, value);
-            }}
-          />
-        </Field>
-      ) : field.type === "checkbox" ? (
-        <Field className="flex items-center justify-center space-x-2 col-span-12 md:col-span-4">
-          <FieldLabel htmlFor={field.name}>{field.title}</FieldLabel>
-          <Checkbox
-            name={field.name}
-            checked={data && data[field.name] && data[field.name]}
-            onCheckedChange={(value) => {
-              onChange(field.name, value);
-            }}
-          />
-        </Field>
-      ) : field.type === "textarea" ? (
-        <Field className="space-y-2 col-span-12">
-          <FieldLabel htmlFor={field.name}>{field.title}</FieldLabel>
-          <Textarea
-            name={field.name}
-            value={data ? data[field.name] : ""}
-            onChange={(e) => {
-              onChange(field.name, e.target.value);
-            }}
-          />
-        </Field>
-      ) : field.type === "select" ? (
-        <Field>
-          <FieldLabel htmlFor={field.name}>{field.title}</FieldLabel>
-          <Select
-            value={data && data[field.name] && data[field.name]}
-            onValueChange={(value) => onChange(field.name, value)}
-          >
-            <SelectTrigger id={field.name} className="w-full">
-              <SelectValue placeholder={field.title} />
-            </SelectTrigger>
-            <SelectContent>
-              {field.options?.map((option, idx) => (
-                <SelectItem key={idx} value={option}>
-                  {option}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </Field>
-      ) : (
-        <></>
-      )}
-    </>
-  );
-};
 
 interface Props<T> {
   data: any;
@@ -131,11 +37,8 @@ interface Props<T> {
   onDelete: (id: number) => Promise<any>;
   onUpdate: (id: number, rawData: T) => Promise<any>;
   onCreate: (payload: T) => Promise<any>;
-  columns: ({
-    onSetId,
-    onSetOperation,
-    onUpdateData,
-  }: ColumnProps<T>) => any;
+  columns: ({ onSetId, onSetOperation, onUpdateData }: ColumnProps<T>) => any;
+  totalPages:number
 }
 
 const AdminClient = <T,>({
@@ -146,13 +49,28 @@ const AdminClient = <T,>({
   onCreate,
   filterName,
   fields,
+    totalPages
 }: Props<T>) => {
   const [isPending, startTransition] = useTransition();
   const [id, setId] = useState<number | null>(null);
   const [operation, setOperation] = useState<
     "delete" | "update" | "create" | null
   >(null);
-  const [updateData, setUpdateData] = useState<T | null>(null);
+  const router=useRouter();
+  const pathName=usePathname()
+  const searchParams=useSearchParams()
+  const  pageNumber=searchParams.get("page")||1
+  const handleChangePage=(pageNumber:number,pageSize:number)=>{
+    const params=new URLSearchParams(searchParams.toString());
+    params.set("page",String(pageNumber))
+    params.set("page_size",String(pageSize))
+    router.push(
+        `${pathName}?${params.toString()}`
+    )
+  }
+
+  const [payload, setPayload] = useState<T | null>(null);
+
   const handleDelete = async () => {
     startTransition(async () => {
       const { isSuccess, message } = await onDelete(id!);
@@ -161,15 +79,17 @@ const AdminClient = <T,>({
       setId(null);
     });
   };
+
   const handleUpdate = async (payload: T) => {
     startTransition(async () => {
       const { isSuccess, message } = await onUpdate(id!, payload);
       toast.add({ title: message, type: isSuccess ? "success" : "error" });
-
       setOperation(null);
       setId(null);
     });
+    setPayload(null)
   };
+
   const handleCreate = async (payload: T) => {
     startTransition(async () => {
       const { isSuccess, message } = await onCreate(payload);
@@ -178,6 +98,7 @@ const AdminClient = <T,>({
       setOperation(null);
       setId(null);
     });
+    setPayload(null)
   };
   const handleClose = () => {
     setOperation(null);
@@ -190,11 +111,11 @@ const AdminClient = <T,>({
     setOperation(operation);
   };
   const handleUpdateData = (newData: T) => {
-    setUpdateData(newData);
+    setPayload(newData);
   };
 
   const handleChangePayload = (key: keyof T, value: any) => {
-    setUpdateData((prev) => ({ ...prev!, [key]: value }));
+    setPayload((prev) => ({ ...prev!, [key]: value }));
   };
 
   return (
@@ -203,30 +124,33 @@ const AdminClient = <T,>({
         <Button onClick={() => setOperation("create")}>Create</Button>
       </div>
       <DataTable
-        data={data!}
+        data={data}
         columns={columns({
           onSetId: handleSetId,
           onUpdateData: handleUpdateData,
           onSetOperation: handleSetOperation,
         })}
         filter={filterName!}
+        onChangePage={handleChangePage}
+        pageCount={totalPages}
+        pageNumber={Number(pageNumber)}
       />
       <Dialog open={operation === "update"} onOpenChange={handleClose}>
-        <DialogContent className="h-96 scrollbar-thumb-accent overflow-y-scroll">
+        <DialogContent className="h-96 overflow-hidden">
           <DialogHeader>
             <DialogTitle>Update</DialogTitle>
             <DialogDescription>
               Make sure your changes and click save to update the item
             </DialogDescription>
           </DialogHeader>
-          <div className="">
-            <FieldGroup>
+          <div className="overflow-y-scroll  scrollbar-thumb-accent overflow-x-hidden">
+            <FieldGroup className="ml-1">
               {fields.map((field, idx) => {
                 return (
                   <ModalField
                     key={idx}
                     field={field}
-                    data={updateData}
+                    data={payload}
                     onChange={handleChangePayload}
                   />
                 );
@@ -236,7 +160,7 @@ const AdminClient = <T,>({
           <DialogFooter>
             <Button
               onClick={() => {
-                handleUpdate(updateData!);
+                handleUpdate(payload!);
               }}
             >
               <IconUpload className="text-text" />
@@ -256,21 +180,21 @@ const AdminClient = <T,>({
         </DialogContent>
       </Dialog>
       <Dialog open={operation === "create"} onOpenChange={handleClose}>
-        <DialogContent className="h-96 overflow-y-scroll scrollbar-thumb-accent">
+        <DialogContent className="h-96 w-full overflow-hidden">
           <DialogHeader>
             <DialogTitle>Create</DialogTitle>
             <DialogDescription>
               Enter the information below to add a new item
             </DialogDescription>
           </DialogHeader>
-          <div>
+          <div className="overflow-y-scroll scrollbar-thumb-accent overflow-x-hidden">
             <FieldGroup>
               {fields.map((field, idx) => {
                 return (
                   <ModalField
                     key={idx}
                     field={field}
-                    data={updateData}
+                    data={payload}
                     onChange={handleChangePayload}
                   />
                 );
@@ -280,7 +204,7 @@ const AdminClient = <T,>({
           <DialogFooter>
             <Button
               onClick={() => {
-                handleCreate(updateData!);
+                handleCreate(payload!);
               }}
             >
               <IconUpload className="text-text" />
@@ -301,13 +225,30 @@ const AdminClient = <T,>({
       </Dialog>
       <AlertDialog open={operation === "delete"} onOpenChange={handleClose}>
         <AlertDialogContent>
-            <AlertDialogHeader>
-                <AlertDialogTitle></AlertDialogTitle>
-                <AlertDialogDescription></AlertDialogDescription>
-                <AlertDialogFooter>
-                    <Button variant="destructive" onClick={handleDelete}>{isPending?<><Spinner/>Deleting</>:<><Trash2Icon/>Delete</>}</Button>
-                </AlertDialogFooter>
-            </AlertDialogHeader>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete item?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {" "}
+              Are you sure you want to delete this item? This action cannot be
+              undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button variant="destructive" onClick={handleDelete}>
+              {isPending ? (
+                <>
+                  <Spinner />
+                  Deleting
+                </>
+              ) : (
+                <>
+                  <Trash2Icon />
+                  Delete
+                </>
+              )}
+            </Button>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+          </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
     </div>

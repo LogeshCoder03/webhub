@@ -22,17 +22,17 @@ export const UserInputFields:InputFieldType[]=[
     {
         type:"checkbox",
         name:'isSuperUser',
-        title:"isSuperUser"
+        title:"IsSuperUser"
     },
     {
         type:"checkbox",
         name:'isActive',
-        title:"isActive"
+        title:"IsActive"
     },
     {
         type:"checkbox",
         name:'isAdmin',
-        title:"isAdmin"
+        title:"IsAdmin"
     },
 ]
 
@@ -41,40 +41,40 @@ const commonProjectFields=[
         type:"input",
         inputType:"number",
         name:'userId',
-        title:"userId"
+        title:"UserId"
     },
     {
         type:"input",
         inputType:"number",
         name:'price',
-        title:"price"
+        title:"Price"
     },
     {
         type:"input",
         inputType:"number",
         name:'timeTaken',
-        title:"timeTaken"
+        title:"TimeTaken"
     },
     {
         type:"input",
         inputType:"text",
         name:'secreatKey',
-        title:"secreatKey"
+        title:"SecreatKey"
     },
     {
         type:'checkbox',
         name:'isVerified',
-        title:"isVerified"
+        title:"IsVerified"
     },
     {
         type:"textarea",
         name:'description',
-        title:"description"
+        title:"Description"
     },
     {
         type:"select",
         name:"projectType",
-        title:"projectType",
+        title:"ProjectType",
         options:ptypes
     },
 ]
@@ -135,13 +135,13 @@ export const otherProjectFields=[
         type:"input",
         inputType:"text",
         name:'technology',
-        title:"technology"
+        title:"Technology"
     },
     {
         type:"input",
         inputType:"text",
         name:'projectName',
-        title:"projectName"
+        title:"ProjectName"
     },
     {
         type:"input",
@@ -158,13 +158,13 @@ export const otherProjectFields=[
     {
         type:"select",
         name:"service",
-        title:"service",
+        title:"Service",
         options:otherServices
     },
     {
         type:"select",
         name:"domain",
-        title:"domain",
+        title:"Domain",
         options:domains
     },
      ...commonProjectFields,
@@ -175,23 +175,23 @@ export const testimonialsFields=[
         type:"textarea",
         inputType:"text",
         name:'message',
-        title:"message"
+        title:"Message"
     },
     {
         type:"input",
         inputType:"number",
         name:'userId',
-        title:"userId"
+        title:"UserId"
     },
     {
         type:"checkbox",
         name:'isApproved',
-        title:"isApproved"
+        title:"IsApproved"
     },
     {
         type:"input",
         name:'ratings',
-        title:"ratings"
+        title:"Ratings"
     },
 ]
 
@@ -231,25 +231,25 @@ export const messageInputFields=[
         type:"input",
         inputType:"number",
         name:'senderId',
-        title:"senderId"
+        title:"SenderId"
     },
     {
         type:"input",
         inputType:"text",
         name:"text",
-        title:"text"
+        title:"Text"
     },
     {
         type:"input",
         inputType:"text",
         name:"webProjectKey",
-        title:"webProjectKey"
+        title:"WebProjectKey"
     },
     {
         type:"input",
         inputType:"text",
         name:"otherProjectKey",
-        title:"otherProjectKey"
+        title:"OtherProjectKey"
     },
 ] 
 export const notificationInputFields=[
@@ -257,18 +257,18 @@ export const notificationInputFields=[
         type:"input",
         inputType:"number",
         name:'userId',
-        title:"userId"
+        title:"UserId"
     },
     {
         type:"input",
         inputType:"text",
         name:"title",
-        title:"title"
+        title:"Title"
     },
     {
         type:"input",
         inputType:"text",
         name:"message",
-        title:"message"
+        title:"Message"
     },
 ] 

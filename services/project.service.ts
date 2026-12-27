@@ -6,20 +6,66 @@ import { createSecreatKey } from "@/lib/passkey";
 import { revalidatePath } from "next/cache";
 import { cacheLife, cacheTag } from "next/cache"
 
-export const getAllWebProjects=async () => {
+const  pageSize=10
+
+export const getAllWebProjects=async (page:number=1) => {
     'use cache'
     cacheTag("webprojects")
     cacheLife("hours")
-    const projects=await db.webProjects.findMany()
-    return projects
+    const skip=(page-1)*pageSize
+    const [projects,totalRecords]=await Promise.all([
+        db.webProjects.findMany({
+            skip,
+            take:pageSize,
+            orderBy:{
+                createdAt:"desc"
+            }
+        }),
+        db.webProjects.count()
+    ])
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    return {
+        data:projects,
+        pagination:{
+            currentPage:page,
+            pageSize:pageSize,
+            totalRecords:totalRecords,
+            totalPages:totalPages,
+            hasNextPage:page<totalPages,
+            hasPreviousPage:page>1,
+
+        }
+    }
 }
 
-export const getAllOtherProjects=async () => {
+export const getAllOtherProjects=async (page:number=1) => {
     'use cache'
     cacheTag("otherprojects")
     cacheLife("hours")
-    const projects=await db.otherProjects.findMany()
-    return projects
+    const skip=(page-1)*pageSize
+    const [projetcs,totalRecords]=await Promise.all([
+        db.otherProjects.findMany({
+            skip,
+            take:pageSize,
+            orderBy:{
+                createdAt:"desc"
+            }
+        }),
+        db.otherProjects.count()
+    ])
+    const totalPages = Math.ceil(totalRecords / pageSize);
+    return {
+        data:projetcs,
+        pagination:{
+            currentPage:page,
+            pageSize:pageSize,
+            totalRecords:totalRecords,
+            totalPages:totalPages,
+            hasNextPage:page<totalPages,
+            hasPreviousPage:page>1,
+
+        }
+    }
 }
 
 export async function createWebProject(rawData:WebProjects) {

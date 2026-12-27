@@ -6,17 +6,19 @@ import { User } from '@/lib/generated/prisma/client'
 import { UserInputFields } from '@/lib/inputFields'
 
 
-const AdminUsersPage = async() => {
-    const data=await getAllUsers()
+const AdminUsersPage = async({searchParams}:{searchParams:Promise<{page:number}>}) => {
+    const {page}=await searchParams
+    const data=await getAllUsers(page)
     return (
         <AdminClient<User>
         columns={userColumns}
-        data={data}
+        data={data.data}
         fields={UserInputFields}
         filterName='id'
         onCreate={createUserAction}
         onDelete={deleteUserAction}
         onUpdate={updateUserAction}
+        totalPages={data.pagination.totalPages}
         />
     )
 }

@@ -27,24 +27,24 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 
+const PAGE_SIZE=10
+
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData>[];
   data: TData[];
   filter: string;
-  onChangePageNumber: (pageNo: number) => void;
-  isLast: boolean;
-  isFirst: boolean;
+  onChangePage: (pageNo: number,pageSize:number) => void;
   pageNumber: number;
+  pageCount: number;
 }
 
 export default function DataTable<TData extends RowData>({
   columns,
   data,
   filter,
-  isFirst,
-  isLast,
-  onChangePageNumber,
+  onChangePage,
   pageNumber,
+                                                           pageCount
 }: DataTableProps<TData>) {
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [columnVisibility, setColumnVisibility] =
@@ -57,11 +57,28 @@ export default function DataTable<TData extends RowData>({
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
+    manualPagination:true,
+    pageCount:pageCount,
     state: {
       sorting,
       columnFilters,
       columnVisibility,
+      pagination:{
+        pageIndex:pageNumber-1,
+        pageSize:PAGE_SIZE,
+      },
     },
+    onPaginationChange:(updater)=>{
+      const current={
+        pageIndex:pageNumber-1,
+        pageSize:PAGE_SIZE
+      }
+      const next=typeof updater==="function"?updater(current):updater
+      onChangePage(
+          next.pageIndex+1,
+          PAGE_SIZE
+      )
+    }
   });
 
   return (
@@ -150,16 +167,16 @@ export default function DataTable<TData extends RowData>({
         <Button
           variant="outline"
           size="sm"
-          onClick={() => onChangePageNumber(pageNumber - 1)}
-          disabled={isFirst}
+          onClick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
         >
           Previous
         </Button>
         <Button
           variant="outline"
           size="sm"
-          onClick={() => onChangePageNumber(pageNumber + 1)}
-          disabled={isLast}
+          onClick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
         >
           Next
         </Button>

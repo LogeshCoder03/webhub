@@ -73,7 +73,7 @@ const ServiceSection = () => {
         <h2 className="text-3xl md:text-4xl font-semibold">
           Services We <span className="text-primary">Provided?</span>
         </h2>
-        <TextGenerateEffect words={words} />
+        <TextGenerateEffect words={words}/>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 space-y-2 gap-8">
         {services.map((service, idx) => (
@@ -83,7 +83,7 @@ const ServiceSection = () => {
           >
             <CardHeader>
               <service.icon className="w-10 h-10 text-primary mb-4" />
-              <CardTitle>{service.name}</CardTitle>
+              <CardTitle className="text-xl">{service.name}</CardTitle>
             </CardHeader>
             <CardContent>
               <CardDescription>{service.description}</CardDescription>

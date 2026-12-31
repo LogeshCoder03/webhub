@@ -20,7 +20,7 @@ const Hero = () => {
                 <div className="absolute mx-auto h-px w-40 bg-linear-to-r from-transparent via-blue-500 to-transparent" />
             </div>
         <div className="px-4 py-10 md:py-20">
-            <h1 className="relative z-10 mx-auto max-w-4xl text-center leading-tight text-2xl font-bold text-foreground md:text-4xl lg:text-7xl">
+            <h1 className="relative z-10 mx-auto max-w-4xl text-center leading-tight text-5xl md:text-6xl lg:text-7xl font-bold text-foreground">
             {"Transforming Ideas Into Digital".split(" ").map((word, index) => (
                 <motion.span
                 key={index}
@@ -48,7 +48,7 @@ const Hero = () => {
                 duration: 0.3,
                 delay: 0.8,
             }}
-            className="relative z-10 mx-auto max-w-xl py-4 text-center text-lg font-normal text-muted-foreground"
+            className="relative z-10 mx-auto max-w-xl py-4 text-center md:text-lg font-normal text-muted-foreground"
             >
             We design websites,mobile apps,full stack solutions and guide your
             learning journey every step of the way in one place

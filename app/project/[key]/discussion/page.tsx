@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Spinner } from '@/components/ui/spinner'
 import { CheckCircle2 } from 'lucide-react'
 import { redirect } from 'next/navigation'
+import { connection } from 'next/server'
 
 interface Props{
     children:React.ReactNode
@@ -13,6 +14,7 @@ interface Props{
 }
 
 const ProjectDetails = async({params,searchParams}:Props) => {
+    await connection()
     const {key}=await params
     const {type:projectType}=await searchParams
     const isProjectVerified=await projectIsverified(key!,projectType)

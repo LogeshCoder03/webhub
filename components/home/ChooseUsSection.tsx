@@ -66,7 +66,7 @@ export default function ChooseUsSection() {
             >
                 <CardHeader>
                     <item.icon className="w-10 h-10 text-primary mb-4" />
-                    <CardTitle>{item.title}</CardTitle>
+                    <CardTitle className="text-xl">{item.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <CardDescription>

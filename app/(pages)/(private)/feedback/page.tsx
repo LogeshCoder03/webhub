@@ -67,8 +67,8 @@ const Feedback = () => {
     });
   };
   return (
-    <div className="flex items-center justify-center h-screen w-full">
-      <Card className="max-w-md w-full">
+    <div className="flex items-center justify-center h-screen w-full px-4">
+      <Card className="max-w-md w-full bg-transparent">
         <CardHeader>
           <CardTitle className="flex gap-2">
             <FileEdit />

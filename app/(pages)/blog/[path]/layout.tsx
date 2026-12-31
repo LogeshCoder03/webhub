@@ -1,7 +1,15 @@
-import { ScrollArea } from "@/components/ui/scroll-area";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@/components/ui/sidebar";
 import { Home } from "lucide-react";
 import { Metadata } from "next";
-import Link from "next/link";
 import React, { Suspense } from "react";
 
 export const metadata: Metadata = {
@@ -31,31 +39,18 @@ const BlogSidebar = async ({
     ],
   };
   return (
-    <aside className="w-1/4 fixed left-0 h-94 z-50 px-2">
-      <ScrollArea>
+    <Sidebar>
+      <SidebarContent>
         {Object.entries(links).map(([key, values], idx) => (
-          <div className="px-1" key={idx}>
-            <h2 className="text-[13px] font-medium px-2 text-muted-foreground">
-              {key}
-            </h2>
-            <div className="py-2 flex flex-col text-sm">
-              {values.map((value, idx) => (
-                <Link
-                  href={value.url}
-                  key={idx}
-                  className="font-normal text-sm hover:bgj-muted w-fit rounded p-2 relative"
-                >
-                  {path === value.title.toLowerCase() && (
-                    <span className="h-full w-full inset-0 opacity-100 -z-10 rounded bg-muted absolute" />
-                  )}
-                  <span>{value.title}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
+          <SidebarGroup key={idx}>
+            <SidebarGroupLabel>{key}</SidebarGroupLabel>
+            {values.map((v,i) => (
+              <SidebarGroupContent key={i}>{v.title}</SidebarGroupContent>
+            ))}
+          </SidebarGroup>
         ))}
-      </ScrollArea>
-    </aside>
+      </SidebarContent>
+    </Sidebar>
   );
 };
 
@@ -67,16 +62,12 @@ const BlogLayout = async ({
   params: Promise<any>;
 }) => {
   return (
-    <div className="grid grid-rows-[64px_1fr] h-screen">
-      <div className=""></div>
-
-      <div className="flex h-full">
-        <Suspense>
+    <SidebarProvider>
+      <Suspense>
           <BlogSidebar params={params} />
-        </Suspense>
-        <div className="flex-1 ml-30 md:ml-80 lg:ml-80">{children}</div>
-      </div>
-    </div>
+      </Suspense>
+    <main className="w-full px-8 py-15">{children}</main>
+    </SidebarProvider>
   );
 };
 

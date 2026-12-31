@@ -36,7 +36,7 @@ const CreateProject = async ({ searchParams }: Props) => {
     }
   }
   return (
-    <div className="min-h-screen h-full w-full flex items-center justify-center mt-20 mb-10">
+    <div className="md:min-h-screen lg:min-h-screen py-10 h-full w-full flex items-center justify-center mt-20 mb-10 px-6">
       {projectType === "web" && <CreateWebProjectForm service={service} />}
       {projectType === "others" &&
         (service === "mentorship" || service === "learner" ? (

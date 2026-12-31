@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const ServicePage = async() => {
   return (
-    <div>
+    <div className='px-4'>
         <ServiceClient/>
     </div>
   )

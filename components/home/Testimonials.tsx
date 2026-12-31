@@ -20,7 +20,7 @@ export default async function Testimonials() {
   const data = await getApprovedTestimonials();
   return (
     <section className="w-full py-20">
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto">
         {data.data.length !== 0 && (
           <h2 className="text-center text-4xl font-bold mb-12">
             What Our <span className="text-indigo-600">Clients Say</span>

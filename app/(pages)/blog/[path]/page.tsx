@@ -7,7 +7,7 @@ async function ArticlePage({params}:{params:Promise<{path:string}>}) {
     const blogs=await getPublishedBlogs()
     const {path}=await params
     return (
-        <div className="max-w-3xl space-y-2 h-full mb-10">
+        <div className="space-y-2 h-full mb-10">
             {
                 path==="articles"?<>
                 {blogs.map(blog=>

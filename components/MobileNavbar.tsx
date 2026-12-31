@@ -8,26 +8,17 @@ import {
   NavbarLogo,
 } from "@/components/ui/resizable-navbar";
 import { navItems } from "@/lib/constants";
-// import { useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Spinner } from "./ui/spinner";
 import Link from "next/link";
-// import { logOut } from "@/actions/authActions";
+import { logOut } from "@/actions/authActions";
 
 const MobileNavbar = () => {
   const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // const session=useSession()
-  const session = {
-    status: "unauthenticated",
-    data: {
-      user: {
-        isSuperUser: null,
-      },
-    },
-  };
-  const logOut = () => {};
+  const session=useSession()  
   return (
     <MobileNav>
       <MobileNavHeader>
